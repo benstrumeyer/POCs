@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Author {
+  id    Int     @id @default(autoincrement())
+  name  String
+  email String  @unique
+  bio   String?
+  posts Post[]
+
+  @@map("authors")
+}
+
+model Post {
+  id        Int      @id @default(autoincrement())
+  title     String
+  content   String
+  published Boolean  @default(false)
+  authorId  Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // NOTE: A second migration should add a nullable `publishedAt DateTime?` column.
+  // Run: npx prisma migrate dev --name add-published-at
+  // Then add this field to the model:
+  //   publishedAt DateTime?
+  // This demonstrates schema evolution — a non-breaking additive change.
+
+  author Author    @relation(fields: [authorId], references: [id])
+  tags   PostTag[]
+
+  @@map("posts")
+}
+
+model Tag {
+  id    Int       @id @default(autoincrement())
+  name  String    @unique
+  posts PostTag[]
+
+  @@map("tags")
+}
+
+// Explicit junction table for Post <-> Tag (N:N)
+model PostTag {
+  postId Int
+  tagId  Int
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+  tag  Tag  @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([postId, tagId])
+  @@map("post_tags")
+}
