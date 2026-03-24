@@ -1,0 +1,22 @@
+{
+  "name": "10-error-handling-architecture",
+  "version": "1.0.0",
+  "description": "Reservation system demonstrating typed error hierarchy and global error handling",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "NODE_ENV=development ts-node src/index.ts",
+    "start": "NODE_ENV=production ts-node src/index.ts"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "pino": "^8.16.2",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.10.0",
+    "@types/uuid": "^9.0.7",
+    "typescript": "^5.3.2",
+    "ts-node": "^10.9.2"
+  }
+}
